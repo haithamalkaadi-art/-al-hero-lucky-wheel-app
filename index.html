@@ -324,42 +324,11 @@ body::before {
 
         <div class="wheel-frame">
 
-            <div class="wheel">
+       <div class="wheel" id="wheel">
 
-                <div class="segment s1">
-                    <span class="icon">🪙</span>
-                    <span class="amount">1000</span>
-                </div>
+    <div id="wheelSegments"></div>
 
-                <div class="segment s2">
-                    <span class="icon">💎</span>
-                    <span class="amount">500</span>
-                </div>
-
-                <div class="segment s3">
-                    <span class="icon">🎁</span>
-                    <span class="amount">250</span>
-                </div>
-
-                <div class="segment s4">
-                    <span class="icon">🍀</span>
-                    <span class="amount">حظ أوفر</span>
-                </div>
-
-                <div class="segment s5">
-                    <span class="icon">👑</span>
-                    <span class="amount">1000</span>
-                </div>
-
-                <div class="segment s6">
-                    <span class="icon">💎</span>
-                    <span class="amount">1000</span>
-                </div>
-
-            </div>
-
-        </div>
-
+</div>
         <div class="center">⭐</div>
 
     </section>
@@ -411,6 +380,41 @@ body::before {
     alert("فشل الاتصال بالسيرفر: " + error.message);
 });
     }
+    async function loadWheelRewards() {
+    const response = await fetch(
+        "https://miniature-palm-tree-4q96vw5vw695h7xvj-5000.app.github.dev/api/wheel/rewards"
+    );
+
+    const data = await response.json();
+
+    if (!data.ok || !Array.isArray(data.rewards)) {
+        throw new Error("تعذر تحميل الجوائز");
+    }
+
+    const container = document.getElementById("wheelSegments");
+    container.innerHTML = "";
+
+    data.rewards.slice(0, 6).forEach((reward, index) => {
+        const segment = document.createElement("div");
+        segment.className = segment s${index + 1};
+
+        const icon = document.createElement("span");
+        icon.className = "icon";
+        icon.textContent = reward.value === 0 ? "🍀" : "🪙";
+
+        const amount = document.createElement("span");
+        amount.className = "amount";
+        amount.textContent = reward.name;
+
+        segment.appendChild(icon);
+        segment.appendChild(amount);
+        container.appendChild(segment);
+    });
+}
+
+loadWheelRewards().catch(error => {
+    console.error("Wheel rewards error:", error);
+});
 </script>
 </body>
 </html>
