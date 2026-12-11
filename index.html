@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AL HERO - عجلة الحظ</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #101a30;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+    }
+
+    h1 {
+      color: #e8c879;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #bdc8dc;
+      margin-bottom: 28px;
+    }
+
+    .wheel-box {
+      width: min(82vw, 320px);
+      aspect-ratio: 1;
+      margin: 0 auto 25px;
+      border: 8px solid #d5b66b;
+      border-radius: 50%;
+      background: conic-gradient(
+        #263b60 0deg 60deg,
+        #d5b66b 60deg 120deg,
+        #263b60 120deg 180deg,
+        #d5b66b 180deg 240deg,
+        #263b60 240deg 300deg,
+        #d5b66b 300deg 360deg
+      );
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      box-shadow: 0 0 25px #0008;
+    }
+
+    .wheel-box::before {
+      content: "🎡";
+      font-size: 70px;
+      background: #101a30;
+      width: 105px;
+      height: 105px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 5px solid #e8c879;
+    }
+
+    .pointer {
+      position: absolute;
+      top: -19px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #e8c879;
+      font-size: 34px;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      border-radius: 12px;
+      background: #d5b66b;
+      color: #101a30;
+      font-size: 19px;
+      font-weight: bold;
+      cursor: not-allowed;
+      opacity: .7;
+    }
+
+    .note {
+      color: #bdc8dc;
+      font-size: 13px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>🎡 عجلة الحظ</h1>
+    <p class="subtitle">جرّب حظك واربح جوائز من AL HERO</p>
+
+    <div class="wheel-box">
+      <span class="pointer">▼</span>
+    </div>
+
+    <button disabled>اللف قريباً</button>
+
+    <p class="note">لفة مجانية كل 24 ساعة</p>
+  </main>
+</body>
+</html>
