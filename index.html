@@ -145,35 +145,34 @@ body::before {
 .segment {
     position: absolute;
     z-index: 2;
-    width: 29%;
-    height: 29%;
-    top: 10%;
-    left: 35.5%;
+    width: 24%;
+    height: 20%;
+    top: 13%;
+    left: 38%;
 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
+    gap: 1px;
 
-    transform-origin: 50% 138%;
+    transform-origin: 50% 185%;
     text-align: center;
     font-weight: 900;
     color: white;
-    text-shadow:
-        0 2px 3px #24103d,
-        0 0 5px #000;
+    text-shadow: 0 2px 3px #24103d, 0 0 5px #000;
 }
-
 .segment .icon {
     font-size: clamp(25px, 6vw, 42px);
     line-height: 1.1;
 }
 
 .segment .amount {
-    font-size: clamp(18px, 4.5vw, 28px);
-    white-space: nowrap;
-    line-height: 1.2;
+    font-size: clamp(10px, 2.5vw, 15px);
+    white-space: normal;
+    line-height: 1.15;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
 .s1 { transform: rotate(0deg); }
