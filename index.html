@@ -1,115 +1,502 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AL HERO - عجلة الحظ</title>
-  <style>
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17052f">
+<title>AL HERO - عجلة الحظ</title>
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Arial, sans-serif;
-      background: #101a30;
-      color: #fff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-      text-align: center;
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 
-    .app {
-      width: 100%;
-      max-width: 430px;
-    }
+:root {
+  --gold: #ffd45e;
+  --gold-light: #fff0a5;
+  --purple: #6d12c9;
+  --dark: #16052f;
+  --panel: rgba(32, 5, 65, .92);
+}
 
-    h1 {
-      color: #e8c879;
-      font-size: 28px;
-      margin-bottom: 8px;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    .subtitle {
-      color: #bdc8dc;
-      margin-bottom: 28px;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Cairo', Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 40%, #55118d 0%, #210742 48%, #09051b 100%);
+  overflow-x: hidden;
+}
 
-    .wheel-box {
-      width: min(82vw, 320px);
-      aspect-ratio: 1;
-      margin: 0 auto 25px;
-      border: 8px solid #d5b66b;
-      border-radius: 50%;
-      background: conic-gradient(
-        #263b60 0deg 60deg,
-        #d5b66b 60deg 120deg,
-        #263b60 120deg 180deg,
-        #d5b66b 180deg 240deg,
-        #263b60 240deg 300deg,
-        #d5b66b 300deg 360deg
-      );
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-      box-shadow: 0 0 25px #0008;
-    }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .35;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1px),
+    radial-gradient(#e9aaff 1px, transparent 1px);
+  background-size: 55px 55px, 91px 91px;
+  background-position: 0 0, 25px 35px;
+}
 
-    .wheel-box::before {
-      content: "🎡";
-      font-size: 70px;
-      background: #101a30;
-      width: 105px;
-      height: 105px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      border: 5px solid #e8c879;
-    }
+.app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  padding: 18px 14px 28px;
+}
 
-    .pointer {
-      position: absolute;
-      top: -19px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: #e8c879;
-      font-size: 34px;
-    }
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
 
-    button {
-      width: 100%;
-      padding: 16px;
-      border: 0;
-      border-radius: 12px;
-      background: #d5b66b;
-      color: #101a30;
-      font-size: 19px;
-      font-weight: bold;
-      cursor: not-allowed;
-      opacity: .7;
-    }
+.logo {
+  color: var(--gold);
+  font-size: clamp(38px, 11vw, 58px);
+  font-weight: 900;
+  line-height: 1.15;
+  text-shadow:
+    0 3px 0 #9c4a00,
+    0 0 18px #ffae00,
+    0 0 35px #ff5e00;
+  letter-spacing: -2px;
+}
 
-    .note {
-      color: #bdc8dc;
-      font-size: 13px;
-      margin-top: 16px;
-    }
-  </style>
+.crown {
+  font-size: 38px;
+  margin-bottom: -8px;
+}
+
+.title-ribbon {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 35px;
+  color: #fff2b0;
+  font-size: 25px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #6500c7, #a000ff, #6500c7);
+  border: 2px solid #e6aaff;
+  border-radius: 14px;
+  box-shadow: 0 0 18px #a000ff;
+  transform: skew(-3deg);
+}
+
+.free-badge {
+  position: absolute;
+  top: 24px;
+  right: 12px;
+  background: linear-gradient(145deg, #3b0876, #18052e);
+  border: 2px solid #d59aff;
+  border-radius: 18px;
+  padding: 9px 12px;
+  color: #ffe78c;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 0 15px #8e32ff;
+}
+
+.free-badge span {
+  display: block;
+  font-size: 23px;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.wheel-area {
+  position: relative;
+  width: min(86vw, 390px);
+  aspect-ratio: 1;
+  margin: 8px auto 0;
+  display: grid;
+  place-items: center;
+}
+
+.wheel-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #ffb700;
+  filter: blur(25px);
+  opacity: .4;
+}
+
+.wheel-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 13px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff4a0, #ffae00, #fff1a0, #b85b00);
+  box-shadow:
+    0 0 0 5px #8d3b00,
+    0 0 22px #ffc400,
+    0 0 45px #ff8c00;
+}
+
+.wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  border: 5px solid #ffdc65;
+  background: conic-gradient(
+    from -30deg,
+    #9c19dc 0deg 60deg,
+    #087fe8 60deg 120deg,
+    #70c900 120deg 180deg,
+    #ed172f 180deg 240deg,
+    #8e12d5 240deg 300deg,
+    #ff9e00 300deg 360deg
+  );
+}
+
+.wheel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      transparent 0deg 59deg,
+      rgba(255,255,255,.9) 59deg 60deg
+    );
+  pointer-events: none;
+}
+
+.segment {
+  position: absolute;
+  width: 33%;
+  height: 33%;
+  top: 8%;
+  left: 33.5%;
+  transform-origin: 50% 130%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: clamp(17px, 5vw, 25px);
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 3px 4px #280044;
+  line-height: 1.3;
+  z-index: 1;
+}
+
+.segment .icon {
+  font-size: clamp(27px, 8vw, 43px);
+  filter: drop-shadow(0 3px 3px #321044);
+}
+
+.s1 { transform: rotate(0deg); }
+.s2 { transform: rotate(60deg); }
+.s3 { transform: rotate(120deg); }
+.s4 { transform: rotate(180deg); }
+.s5 { transform: rotate(240deg); }
+.s6 { transform: rotate(300deg); }
+
+  .wheel-center {
+  position: absolute;
+  z-index: 5;
+  width: 25%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(35px, 10vw, 53px);
+  background: radial-gradient(circle, #fff4a0, #ffbd19 60%, #b85a00);
+  border: 7px solid #ffe27a;
+  box-shadow: 0 0 20px #ffca28;
+}
+
+.pointer {
+  position: absolute;
+  z-index: 7;
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 43px;
+  color: #ff3131;
+  text-shadow: 0 2px 5px #000;
+}
+
+.prizes {
+  background: linear-gradient(160deg, #31085e, #16052e);
+  border: 2px solid #b75cff;
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 0 0 20px #9d37ff66;
+}
+
+.prizes h2 {
+  text-align: center;
+  color: #ffe27b;
+  font-size: 21px;
+  margin: 0 0 12px;
+}
+
+.prize {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 4px;
+  border-bottom: 1px solid #ffffff24;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.prize:last-child {
+  border: 0;
+}
+
+.prize-icon {
+  font-size: 31px;
+}
+
+.robot {
+  text-align: center;
+  font-size: 78px;
+  filter: drop-shadow(0 0 13px #40cfff);
+  margin: 5px 0;
+}
+
+.spin-button {
+  display: block;
+  width: 100%;
+  margin: 25px auto 18px;
+  padding: 15px 10px;
+  border: 4px solid #fff0a0;
+  border-radius: 28px;
+  color: #4a1600;
+  font-family: inherit;
+  font-size: 29px;
+  font-weight: 900;
+  background: linear-gradient(180deg, #fff34c, #ffb900 55%, #ff8100);
+  box-shadow:
+    0 7px 0 #9d4300,
+    0 0 25px #ffc400;
+  cursor: not-allowed;
+  opacity: .9;
+}
+
+.spin-button span {
+  margin-right: 10px;
+}
+
+.countdown {
+  background: linear-gradient(120deg, #260044, #110022);
+  border: 3px solid #a93dff;
+  border-radius: 24px;
+  padding: 13px;
+  text-align: center;
+  box-shadow: 0 0 18px #8d32ff88;
+}
+
+.countdown-label {
+  font-size: 18px;
+  color: #f5eaff;
+}
+
+.countdown-time {
+  color: var(--gold);
+  font-size: 34px;
+  font-weight: 900;
+  direction: ltr;
+  letter-spacing: 2px;
+}
+
+.bottom-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.bottom-card {
+  text-align: center;
+  background: linear-gradient(145deg, #530a9b, #210443);
+  border: 2px solid #c06cff;
+  border-radius: 18px;
+  padding: 12px 5px;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 0 15px #8c26e966;
+}
+
+.bottom-card .icon {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 4px;
+}
+
+.footer {
+  margin-top: 20px;
+  text-align: center;
+  color: #cbb3e8;
+  font-size: 12px;
+}
+
+@media (min-width: 430px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) 135px;
+    gap: 10px;
+  }
+
+  .wheel-area {
+    width: 100%;
+  }
+
+  .robot {
+    font-size: 65px;
+  }
+}
+
+@media (max-width: 360px) {
+  .free-badge {
+    position: static;
+    width: fit-content;
+    margin: 0 auto 15px;
+  }
+
+  .countdown-time {
+    font-size: 29px;
+  }
+}
+</style>
 </head>
-<body>
-  <main class="app">
-    <h1>🎡 عجلة الحظ</h1>
-    <p class="subtitle">جرّب حظك واربح جوائز من AL HERO</p>
 
-    <div class="wheel-box">
-      <span class="pointer">▼</span>
+<body>
+<main class="app">
+
+  <div class="free-badge">
+    🎁 لفة مجانية
+    <span>كل 24 ساعة</span>
+  </div>
+
+  <header class="header">
+    <div class="crown">👑</div>
+    <div class="logo">AL HERO</div>
+    <div class="title-ribbon">⭐ عجلة الحظ ⭐</div>
+  </header>
+
+  <section class="stage">
+
+    <div>
+      <div class="wheel-area">
+        <div class="wheel-glow"></div>
+        <div class="pointer">🔻</div>
+
+        <div class="wheel-frame">
+          <div class="wheel">
+
+            <div class="segment s1">
+              <span class="icon">🪙</span>
+              <span>1000</span>
+            </div>
+
+            <div class="segment s2">
+              <span class="icon">💎</span>
+              <span>500</span>
+            </div>
+
+            <div class="segment s3">
+              <span class="icon">🎁</span>
+              <span>250</span>
+            </div>
+
+            <div class="segment s4">
+              <span class="icon">🍀</span>
+              <span>حظ أوفر</span>
+            </div>
+
+            <div class="segment s5">
+              <span class="icon">👑</span>
+              <span>1000</span>
+            </div>
+
+            <div class="segment s6">
+              <span class="icon">💎</span>
+              <span>1000</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="wheel-center">⭐</div>
+      </div>
+
+      <div class="robot">🤖👑</div>
     </div>
 
-    <button disabled>اللف قريباً</button>
+    <aside class="prizes">
+      <h2>🏆 جوائز مميزة</h2>
 
-    <p class="note">لفة مجانية كل 24 ساعة</p>
-  </main>
+      <div class="prize">
+        <span class="prize-icon">🪙</span>
+        <span>1000</span>
+      </div>
+
+      <div class="prize">
+        <span class="prize-icon">💎</span>
+        <span>500</span>
+      </div>
+
+      <div class="prize">
+        <span class="prize-icon">🎁</span>
+        <span>250</span>
+      </div>
+
+      <div class="prize">
+        <span class="prize-icon">👑</span>
+        <span>100</span>
+      </div>
+    </aside>
+
+  </section>
+
+  <button class="spin-button" disabled>
+    ابدأ اللفة <span>▶</span>
+  </button>
+
+  <section class="countdown">
+    <div class="countdown-label">🕒 اللفة التالية بعد:</div>
+    <div class="countdown-time">--:--:--</div>
+    <div class="footer">سيظهر العداد بعد ربط نظام اللفات</div>
+  </section>
+
+  <section class="bottom-cards">
+    <div class="bottom-card">
+      <span class="icon">🏆</span>
+      لوحة المتصدرين
+    </div>
+
+    <div class="bottom-card">
+      <span class="icon">🎁</span>
+      مكافآت يومية
+    </div>
+  </section>
+
+  <footer class="footer">
+    AL HERO BOT · Lucky Wheel
+  </footer>
+
+</main>
 </body>
 </html>
