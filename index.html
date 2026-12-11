@@ -407,8 +407,8 @@ body::before {
         .then(data => {
             console.log("Wheel session:", data);
         })
-       .catch(error => {
-    console.error("Wheel session error:", error);
+     .catch(error => {
+    alert("فشل الاتصال بالسيرفر: " + error.message);
 });
     }
 </script>
