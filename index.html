@@ -387,8 +387,30 @@ body::before {
 </main>
 <script>
     const tg = window.Telegram?.WebApp;
-    tg?.ready();
-    tg?.expand();
+
+    alert(tg ? "Telegram detected" : "Telegram not detected");
+
+    if (tg) {
+        tg.ready();
+        tg.expand();
+
+        fetch("https://miniature-palm-tree-4q96vw5vw695h7xvj-5000.app.github.dev/api/wheel/session", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                initData: tg.initData
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log("Wheel session:", data);
+        })
+        .catch(error => {
+            console.error("Wheel session error:", error);
+        });
+    }
 </script>
 </body>
 </html>
