@@ -348,9 +348,8 @@ will-change: transform;
 </main>
 <script>
     const tg = window.Telegram?.WebApp;
-    alert("JavaScript يعمل");
-
 const API = "https://miniature-palm-tree-4q96vw5vw695h7xvj-5000.app.github.dev";
+
 const wheel = document.getElementById("wheel");
 const startButton = document.getElementById("startButton");
 const timerElement = document.querySelector(".timer-value");
@@ -358,38 +357,7 @@ const timerElement = document.querySelector(".timer-value");
 let currentRotation = 0;
 let remainingSeconds = 0;
 let timerInterval = null;
-
-function updateTimer() {
-    const hours = Math.floor(remainingSeconds / 3600);
-    const minutes = Math.floor((remainingSeconds % 3600) / 60);
-    const seconds = remainingSeconds % 60;
-
-    timerElement.textContent =
-        ${String(hours).padStart(2, "0")}: +
-        ${String(minutes).padStart(2, "0")}: +
-        ${String(seconds).padStart(2, "0")};
-
-    if (remainingSeconds > 0) {
-        remainingSeconds--;
-    } else {
-        startButton.disabled = false;
-        clearInterval(timerInterval);
-    }
-}
-
-function startCountdown(seconds) {
-    clearInterval(timerInterval);
-    remainingSeconds = seconds;
-
-    if (remainingSeconds > 0) {
-        startButton.disabled = true;
-        updateTimer();
-        timerInterval = setInterval(updateTimer, 1000);
-    } else {
-        timerElement.textContent = "جاهز للّف!";
-        startButton.disabled = false;
-    }
-}
+let spinning = false;
 
 async function loadWheelRewards() {
     const response = await fetch(${API}/api/wheel/rewards);
@@ -419,16 +387,52 @@ async function loadWheelRewards() {
         container.appendChild(segment);
     });
 }
+
+function startCountdown(seconds) {
+    clearInterval(timerInterval);
+    remainingSeconds = Math.max(0, Number(seconds) || 0);
+
+    function updateTimer() {
+        const hours = Math.floor(remainingSeconds / 3600);
+        const minutes = Math.floor((remainingSeconds % 3600) / 60);
+        const secs = remainingSeconds % 60;
+
+        timerElement.textContent =
+            ${String(hours).padStart(2, "0")}: +
+            ${String(minutes).padStart(2, "0")}: +
+            ${String(secs).padStart(2, "0")};
+
+        if (remainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            startButton.disabled = false;
+            timerElement.textContent = "جاهز للّف!";
+        } else {
+            remainingSeconds--;
+        }
+    }
+
+    startButton.disabled = remainingSeconds > 0;
+    updateTimer();
+
+    if (remainingSeconds > 0) {
+        timerInterval = setInterval(updateTimer, 1000);
+    }
+}
+
 async function checkWheelStatus() {
     const response = await fetch(${API}/api/wheel/status, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ initData: tg.initData })
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            initData: tg.initData
+        })
     });
 
     const data = await response.json();
 
-    if (!data.ok) {
+    if (!response.ok || !data.ok) {
         throw new Error(data.error || "تعذر التحقق من حالة العجلة");
     }
 
@@ -436,25 +440,37 @@ async function checkWheelStatus() {
 }
 
 startButton.addEventListener("click", async () => {
+    if (spinning || startButton.disabled) return;
+
+    spinning = true;
     startButton.disabled = true;
 
     try {
         const response = await fetch(${API}/api/wheel/spin, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ initData: tg.initData })
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                initData: tg.initData
+            })
         });
 
         const data = await response.json();
 
-        if (!data.ok) {
-            if (data.remaining_seconds) {
+        if (!response.ok || !data.ok) {
+            if (data.remaining_seconds !== undefined) {
                 startCountdown(data.remaining_seconds);
             }
             throw new Error(data.error || "لم تتم اللفة");
         }
 
-        const index = data.reward_index;
+        const index = Number(data.reward_index);
+
+        if (!Number.isInteger(index)  index < 0  index > 5) {
+            throw new Error("نتيجة اللفة غير صحيحة");
+        }
+
         const extraRotation =
             (360 - ((currentRotation + index * 60) % 360)) % 360;
 
@@ -462,16 +478,21 @@ startButton.addEventListener("click", async () => {
         wheel.style.transform = rotate(${currentRotation}deg);
 
         setTimeout(() => {
-            const message = مبروك! جائزتك: ${data.reward_name}\nقيمة الجائزة: ${data.reward_value};
+            const message =
+                مبروك! جائزتك: ${data.reward_name}\n +
+                قيمة الجائزة: ${data.reward_value};
             if (tg.showAlert) {
                 tg.showAlert(message);
             } else {
                 alert(message);
             }
+
             startCountdown(data.next_spin_in);
+            spinning = false;
         }, 5200);
 
     } catch (error) {
+        spinning = false;
         startButton.disabled = false;
         alert(error.message);
     }
@@ -492,6 +513,7 @@ async function initializeWheel() {
         await checkWheelStatus();
 
     } catch (error) {
+        console.error("Wheel error:", error);
         alert(error.message);
         startButton.disabled = true;
     }
